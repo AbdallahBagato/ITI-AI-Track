@@ -1,3 +1,2 @@
 DATA
 line1
-123
