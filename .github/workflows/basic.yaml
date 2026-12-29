@@ -9,7 +9,19 @@ on:
   workflow_dispatch:
 jobs:
   my-first-job:
-     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [14, 16, 18]
+        os: 
+        - ubuntu 
+        - windows
+        - mac
+steps:
+  - uses: actions/setup-node@v2
+    with:
+      node-version: ${{ matrix.node-version }}
+
+     
      steps:
       - run: echo "Hello world"
   my-second-job:
