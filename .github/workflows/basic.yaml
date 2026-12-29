@@ -1,30 +1,31 @@
 name: My workflow
-on: 
+on:
   push:
-    branches: 
+    branches:
       - main
   pull_request:
-    branches: 
+    branches:
       - main
   workflow_dispatch:
 jobs:
   my-first-job:
+    runs-on: ${{ matrix.runs-on }}
     strategy:
       matrix:
         node-version: [14, 16, 18]
-        os: 
-        - ubuntu 
-        - windows
-        - mac
+        runs-on:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
     steps:
       - uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version }}
       - run: echo "Hello world"
         name: Run a one-line script
-        
+
   my-second-job:
-      needs: my-first-job
-      runs-on: ubuntu-latest
-      steps:
+    needs: my-first-job
+    runs-on: ubuntu-latest
+    steps:
       - run: echo "Bye world"
